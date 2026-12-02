@@ -1,7 +1,8 @@
 import { config } from "dotenv";
 import { defineConfig } from "drizzle-kit";
 
-config({ path: ".env" });
+// Same order as Next.js: .env.local wins over .env.
+config({ path: [".env.local", ".env"], quiet: true });
 
 export default defineConfig({
   schema: "./src/db/schema.ts",

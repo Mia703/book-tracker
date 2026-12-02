@@ -1,25 +1,17 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
-  images: {
-    remotePatterns: [
-      {
-        protocol: "http",
-        hostname: "books.google.com",
-        pathname: "/books/content**",
-      },
-      {
-        protocol: "http",
-        hostname: "books.google.com",
-        pathname: "/books/publisher/content**",
-      },
-      {
-        protocol: "https",
-        hostname: "m.media-amazon.com",
-        pathname: "/images/I/*",
-      },
-    ],
+  experimental: {
+    serverActions: {
+      // Room for import files (up to 4 MB) and the rows sent back to save.
+      bodySizeLimit: "6mb",
+    },
+  },
+  async redirects() {
+    return [
+      { source: "/pages/library", destination: "/library", permanent: true },
+      { source: "/pages/auth/:path*", destination: "/", permanent: true },
+    ];
   },
 };
 
