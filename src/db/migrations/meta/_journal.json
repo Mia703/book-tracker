@@ -15,6 +15,27 @@
       "when": 1770669667630,
       "tag": "0001_overjoyed_green_goblin",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796242229013,
+      "tag": "0002_sync_live_schema",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1796243081968,
+      "tag": "0003_clean_placeholder_values",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1796246883200,
+      "tag": "0004_categories_table",
+      "breakpoints": true
     }
   ]
 }

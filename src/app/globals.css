@@ -1,125 +1,165 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 
-@custom-variant dark (&:is(.dark *));
+/* Dark mode follows the data-theme attribute on <html>, set by the theme toggle. */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/*
+ * Colour tokens. Every text/background pair used in the app has been checked
+ * against WCAG 2.2 AA: text is at least 4.5:1, and borders and focus rings that
+ * mark controls are at least 3:1.
+ */
+:root {
+  --page: #fbf6f8;
+  --surface: #ffffff;
+  --cell: #f6edf1;
+  --ink: #2a1520;
+  --muted: #6b4a58;
+  --line: #e8d3dc;
+  --field: #8c6b7a;
+  --accent: #8a1a45;
+  --accent-hover: #6e1538;
+  --on-accent: #ffffff;
+  --panel: #f7e6ed;
+  --chip: #f3d5e1;
+  --chip-ink: #6e1538;
+  --danger: #b42318;
+  --on-danger: #ffffff;
+  --danger-soft: #fef1f1;
+  --success: #166534;
+  --overlay: rgb(42 21 32 / 0.5);
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  --page: #160d12;
+  --surface: #1e1218;
+  --cell: #26171e;
+  --ink: #f7e8ee;
+  --muted: #c9a9b7;
+  --line: #3a2530;
+  --field: #8a6a78;
+  --accent: #f28bb0;
+  --accent-hover: #f6a8c4;
+  --on-accent: #2e0817;
+  --panel: #2a1820;
+  --chip: #4a1f30;
+  --chip-ink: #f7b8cf;
+  --danger: #fca5a5;
+  --on-danger: #450a0a;
+  --danger-soft: #2e1416;
+  --success: #86efac;
+  --overlay: rgb(0 0 0 / 0.65);
+  color-scheme: dark;
+}
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-  --color-sidebar-ring: var(--sidebar-ring);
-  --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-  --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-  --color-sidebar-primary: var(--sidebar-primary);
-  --color-sidebar-foreground: var(--sidebar-foreground);
-  --color-sidebar: var(--sidebar);
-  --color-chart-5: var(--chart-5);
-  --color-chart-4: var(--chart-4);
-  --color-chart-3: var(--chart-3);
-  --color-chart-2: var(--chart-2);
-  --color-chart-1: var(--chart-1);
-  --color-ring: var(--ring);
-  --color-input: var(--input);
-  --color-border: var(--border);
-  --color-destructive: var(--destructive);
-  --color-accent-foreground: var(--accent-foreground);
-  --color-accent: var(--accent);
-  --color-muted-foreground: var(--muted-foreground);
+  --color-page: var(--page);
+  --color-surface: var(--surface);
+  --color-cell: var(--cell);
+  --color-ink: var(--ink);
   --color-muted: var(--muted);
-  --color-secondary-foreground: var(--secondary-foreground);
-  --color-secondary: var(--secondary);
-  --color-primary-foreground: var(--primary-foreground);
-  --color-primary: var(--primary);
-  --color-popover-foreground: var(--popover-foreground);
-  --color-popover: var(--popover);
-  --color-card-foreground: var(--card-foreground);
-  --color-card: var(--card);
-  --radius-sm: calc(var(--radius) - 4px);
-  --radius-md: calc(var(--radius) - 2px);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 4px);
-  --radius-2xl: calc(var(--radius) + 8px);
-  --radius-3xl: calc(var(--radius) + 12px);
-  --radius-4xl: calc(var(--radius) + 16px);
-}
-
-:root {
-  --radius: 0.625rem;
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.147 0.004 49.25);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.147 0.004 49.25);
-  --primary: oklch(0.216 0.006 56.043);
-  --primary-foreground: oklch(0.985 0.001 106.423);
-  --secondary: oklch(0.97 0.001 106.424);
-  --secondary-foreground: oklch(0.216 0.006 56.043);
-  --muted: oklch(0.97 0.001 106.424);
-  --muted-foreground: oklch(0.553 0.013 58.071);
-  --accent: oklch(0.97 0.001 106.424);
-  --accent-foreground: oklch(0.216 0.006 56.043);
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.923 0.003 48.717);
-  --input: oklch(0.923 0.003 48.717);
-  --ring: oklch(0.709 0.01 56.259);
-  --chart-1: oklch(0.646 0.222 41.116);
-  --chart-2: oklch(0.6 0.118 184.704);
-  --chart-3: oklch(0.398 0.07 227.392);
-  --chart-4: oklch(0.828 0.189 84.429);
-  --chart-5: oklch(0.769 0.188 70.08);
-  --sidebar: oklch(0.985 0.001 106.423);
-  --sidebar-foreground: oklch(0.147 0.004 49.25);
-  --sidebar-primary: oklch(0.216 0.006 56.043);
-  --sidebar-primary-foreground: oklch(0.985 0.001 106.423);
-  --sidebar-accent: oklch(0.97 0.001 106.424);
-  --sidebar-accent-foreground: oklch(0.216 0.006 56.043);
-  --sidebar-border: oklch(0.923 0.003 48.717);
-  --sidebar-ring: oklch(0.709 0.01 56.259);
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.147 0.004 49.25);
-}
-
-.dark {
-  --background: oklch(0.147 0.004 49.25);
-  --foreground: oklch(0.985 0.001 106.423);
-  --card: oklch(0.216 0.006 56.043);
-  --card-foreground: oklch(0.985 0.001 106.423);
-  --popover: oklch(0.216 0.006 56.043);
-  --popover-foreground: oklch(0.985 0.001 106.423);
-  --primary: oklch(0.923 0.003 48.717);
-  --primary-foreground: oklch(0.216 0.006 56.043);
-  --secondary: oklch(0.268 0.007 34.298);
-  --secondary-foreground: oklch(0.985 0.001 106.423);
-  --muted: oklch(0.268 0.007 34.298);
-  --muted-foreground: oklch(0.709 0.01 56.259);
-  --accent: oklch(0.268 0.007 34.298);
-  --accent-foreground: oklch(0.985 0.001 106.423);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.553 0.013 58.071);
-  --chart-1: oklch(0.488 0.243 264.376);
-  --chart-2: oklch(0.696 0.17 162.48);
-  --chart-3: oklch(0.769 0.188 70.08);
-  --chart-4: oklch(0.627 0.265 303.9);
-  --chart-5: oklch(0.645 0.246 16.439);
-  --sidebar: oklch(0.216 0.006 56.043);
-  --sidebar-foreground: oklch(0.985 0.001 106.423);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0.001 106.423);
-  --sidebar-accent: oklch(0.268 0.007 34.298);
-  --sidebar-accent-foreground: oklch(0.985 0.001 106.423);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.553 0.013 58.071);
+  --color-line: var(--line);
+  --color-field: var(--field);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-on-accent: var(--on-accent);
+  --color-panel: var(--panel);
+  --color-chip: var(--chip);
+  --color-chip-ink: var(--chip-ink);
+  --color-danger: var(--danger);
+  --color-on-danger: var(--on-danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-success: var(--success);
+  --color-overlay: var(--overlay);
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-fraunces), Georgia, serif;
 }
 
 @layer base {
-  * {
-    @apply border-border outline-ring/50;
-  }
   body {
-    @apply bg-background text-foreground;
+    @apply bg-page text-ink font-sans antialiased;
+  }
+
+  /* A clear focus ring on everything you can reach with the keyboard (WCAG 2.4.7, 2.4.13). */
+  :focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  button:not(:disabled),
+  [role="button"]:not(:disabled),
+  summary {
+    cursor: pointer;
+  }
+
+  input::placeholder,
+  textarea::placeholder {
+    color: var(--muted);
+    opacity: 1;
+  }
+}
+
+@layer components {
+  .field {
+    @apply border-field bg-surface text-ink block w-full rounded-lg border px-3 text-sm;
+    min-height: 2.5rem;
+  }
+  textarea.field {
+    @apply py-2;
+  }
+  .field[aria-invalid="true"] {
+    @apply border-danger border-2;
+  }
+
+  .label {
+    @apply mb-1 block text-xs font-medium;
+  }
+
+  .btn {
+    @apply border-field bg-surface text-ink inline-flex min-h-10 shrink-0 items-center justify-center gap-1.5 rounded-lg border px-3 text-sm font-medium whitespace-nowrap transition-colors;
+  }
+  .btn:hover {
+    @apply bg-cell;
+  }
+  .btn-primary {
+    @apply border-accent bg-accent text-on-accent;
+  }
+  .btn-primary:hover {
+    @apply border-accent-hover bg-accent-hover;
+  }
+  .btn-danger {
+    @apply border-danger bg-danger text-on-danger;
+  }
+  .btn-danger:hover {
+    @apply bg-danger;
+    filter: brightness(0.92);
+  }
+  .btn-icon {
+    @apply px-0;
+    width: 2.5rem;
+  }
+  /* Header buttons that show only their icon on narrow phones. */
+  .btn-compact {
+    @apply max-[400px]:w-10 max-[400px]:px-0;
+  }
+
+  .chip {
+    @apply bg-chip text-chip-ink inline-flex items-center rounded-full px-2.5 py-0.5 text-xs;
+  }
+
+  .error-text {
+    @apply text-danger mt-1 text-xs;
+  }
+}
+
+/* Respect "reduce motion" (WCAG 2.3.3). */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }

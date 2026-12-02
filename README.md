@@ -1,57 +1,87 @@
-# 📚 Book Tracker  
+# Shelf
 
-## 📖 Description  
+A personal reading tracker. Keep your books on four shelves (Reading, Wish list, Finished and DNF), note your format, dates, rating and comments, and see how many books you finish each year.
 
-Book Tracker is a web application that helps users organize and track their reading progress. Users can search books via the Google Books API or add custom entries, then categorize them into Reading, Wish List, Finished, or Did Not Finish. The app also allows saving personal notes, progress updates, and ratings for each book.  
+## Features
 
-## ✨ Features  
+- **Library:** shelf tabs (including All books), search by title, subtitle or author, sort, and filters for format, rating and category. A gallery of covers, with a details panel for the selected book. On a computer, the grid and the panel scroll separately, and you can drag the panel's edge (or use the arrow keys on it) to resize it.
+- **Categories:** add categories while editing a book (existing ones are suggested as you type), or manage them all in one place: add, rename, merge and delete.
+- **Bulk edit:** choose several books with Select, then move them to a shelf, set their format, add or remove a category, or delete them.
+- **Add and edit books** in a side panel, with a live cover preview. Move a book between shelves from the details panel.
+- **Stats:** books and pages finished per year, plus each year's split by format and rating.
+- **Account:**
+  - edit your name
+  - export your library as CSV or JSON
+  - import from an Excel template, a Shelf CSV, a Goodreads export or the old Book Tracker backup
+  - sign out, or delete your account
+- **Light and dark mode**, with a toggle saved on each device.
+- **Accessible:** designed to meet WCAG 2.2 AA (contrast, keyboard use, focus, labels, reflow down to 320px).
+- **Installable:** add it to a phone's home screen. There's no offline mode, so updates reach your phone as soon as Vercel deploys them.
 
-- Search books using the Google Books API  
-- Add custom books manually when no ISBN is available  
-- Organize books into categories: Reading, Wish List, Finished, DNF  
-- Save progress, personal reflections, and ratings  
-- Responsive UI built with ShadCN and TailwindCSS  
-- Persistent storage with Xata.io database  
+## Sign-in
 
-## 🛠 Tech Stack  
+Sign-in is by email only, with no password, and only the emails in `ALLOWED_EMAILS` can get in. Every allowed email opens the **same** library, so a backup email is a second way into one account, not a second account. Sessions last 30 days in a secure, signed cookie.
 
-- **Framework:** Next.js (React + TypeScript)  
-- **Styling:** TailwindCSS, ShadCN components  
-- **Database:** Xata.io  
-- **Forms:** Formik (submission), Yup (validation)  
-- **Icons:** Lucide Icons  
-- **External API:** Google Books API  
-- **Deployment:** Vercel  
+## Tech stack
 
-## ⚙️ Installation & Usage  
+- Next.js 15 (App Router, server actions), React 19 and TypeScript
+- Tailwind CSS 4 and Radix Dialog
+- Neon Postgres with Drizzle ORM
+- ExcelJS and Papa Parse for import and export
+- Deployed on Vercel
 
-1. Clone the repository:  
+## Setup
 
-   ```bash
-   git clone https://github.com/Mia703/book-tracker.git
-   cd book-tracker
-   ```
-
-2. Install dependencies:
+1. Install dependencies:
 
    ```bash
    npm install
    ```
 
-3. Create a `.env` file in the root directory and add your Google Books API key:
+2. Create a `.env` file (see `.env.example`):
 
    ```bash
-   NEXT_PUBLIC_GOOGLE_BOOKS_API_KEY=your_api_key_here
+   DATABASE_URL=postgres://...
+   ALLOWED_EMAILS=you@example.com,backup@example.com
+   SESSION_SECRET=   # at least 32 random characters, e.g. from: openssl rand -base64 32
    ```
 
-4. Run the development server:
+   Add the same three settings to the Vercel project (Settings → Environment Variables).
+
+3. Bring the database up to date:
+
+   ```bash
+   npm run db:migrate
+   ```
+
+4. Start the dev server and open <http://localhost:3000>:
 
    ```bash
    npm run dev
    ```
 
-5. Open [http://localhost:3000](http://localhost:3000) to view the app in your browser:
+## Scripts
+
+| Script | What it does |
+|---|---|
+| `npm run dev` | Start the dev server |
+| `npm run build` | Production build |
+| `npm run db:generate` | Create a migration after changing `src/db/schema.ts` |
+| `npm run db:migrate` | Apply migrations to the database |
+| `npm run template` | Rebuild `public/shelf-import-template.xlsx` |
+
+## Project layout
+
+```
+src/
+  actions/      server actions: auth, books, account, import
+  app/          pages: sign in (/), /library, /account, /stats, /api/export
+  components/   UI components
+  db/           Drizzle schema and migrations
+  lib/          shared types and validation, session handling, import parsing
+  middleware.ts redirects signed-out visitors to sign in
+```
 
 ## License
 
-Book Tracker © 2025 by Amya Moore is licensed under CC BY-NC 4.0. To view a copy of this licence, visit ...
+Book Tracker © 2025 by Amya Moore is licensed under CC BY-NC 4.0. To view a copy of this licence, visit https://creativecommons.org/licenses/by-nc/4.0/
