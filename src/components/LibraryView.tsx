@@ -31,11 +31,12 @@ import ResizeHandle from "./ResizeHandle";
 import { ConfirmDialog, Sheet } from "./ui/sheet";
 
 type Tab = "all" | Shelf;
-type SortKey = "recent" | "title" | "author" | "rating" | "finished";
+type SortKey = "recent" | "title" | "subtitle" | "author" | "rating" | "finished";
 
 const SORTS: { value: SortKey; label: string }[] = [
   { value: "recent", label: "Recently added" },
   { value: "title", label: "Title A–Z" },
+  { value: "subtitle", label: "Subtitle A–Z" },
   { value: "author", label: "Author A–Z" },
   { value: "rating", label: "Highest rated" },
   { value: "finished", label: "Recently finished" },
@@ -84,6 +85,14 @@ function sortBooks(list: LibraryBook[], sort: SortKey) {
   switch (sort) {
     case "title":
       return sorted.sort((a, b) => compareText(a.title, b.title));
+    case "subtitle":
+      // Books without a subtitle go last, then everything ties by title.
+      return sorted.sort(
+        (a, b) =>
+          Number(!a.subtitle) - Number(!b.subtitle) ||
+          compareText(a.subtitle ?? "", b.subtitle ?? "") ||
+          compareText(a.title, b.title),
+      );
     case "author":
       return sorted.sort((a, b) => compareText(a.authors[0] ?? "~", b.authors[0] ?? "~") || compareText(a.title, b.title));
     case "rating":
