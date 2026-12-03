@@ -163,7 +163,7 @@ export default function BookForm({ formId, initial, bookId, onSaved, onBusyChang
         </div>
       </div>
 
-      <h3 className="pt-2 font-serif text-lg">Book details</h3>
+      <h3 className="pt-2 font-serif text-lg">Book Details</h3>
       {textField("subtitle", "Subtitle")}
       {textField("authors", "Authors", { hint: "Separate several authors with commas.", placeholder: "R. Ellery, J. Park" })}
       <div className="grid grid-cols-2 gap-3">
@@ -204,7 +204,7 @@ export default function BookForm({ formId, initial, bookId, onSaved, onBusyChang
         <ErrorText field="description" />
       </div>
 
-      <h3 className="pt-2 font-serif text-lg">Your reading</h3>
+      <h3 className="pt-2 font-serif text-lg">Your Reading</h3>
       <fieldset aria-describedby={errors.shelf ? id("shelf-error") : undefined}>
         <legend className="label">
           Shelf <span className="text-muted font-normal">(required)</span>

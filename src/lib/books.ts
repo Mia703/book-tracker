@@ -23,7 +23,7 @@ export const SHELF_ORDER: Shelf[] = ["reading", "wishlist", "finished", "dnf"];
 
 export const SHELF_LABELS: Record<Shelf, string> = {
   reading: "Reading",
-  wishlist: "Wish list",
+  wishlist: "Wish List",
   finished: "Finished",
   dnf: "DNF",
 };
@@ -34,7 +34,7 @@ export const SHELF_LABELS: Record<Shelf, string> = {
  */
 export const SHELF_FULL_LABELS: Record<Shelf, string> = {
   ...SHELF_LABELS,
-  dnf: "DNF (did not finish)",
+  dnf: "DNF (Did Not Finish)",
 };
 
 export const FORMAT_LABELS: Record<Format, string> = {

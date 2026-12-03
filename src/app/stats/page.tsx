@@ -95,7 +95,7 @@ export default async function StatsPage() {
             {chartYears.length > 0 && (
               <section aria-labelledby="per-year" className="bg-surface border-line rounded-2xl border p-5">
                 <h2 id="per-year" className="font-serif text-xl">
-                  Books finished per year
+                  Books Finished per Year
                 </h2>
                 {/* The bars are a visual summary; the same numbers are in the table below. */}
                 <div aria-hidden="true" className="border-line mt-6 flex h-48 items-end gap-3 border-b pb-px">
@@ -150,7 +150,7 @@ export default async function StatsPage() {
 
             <section aria-labelledby="breakdown" className="space-y-3">
               <h2 id="breakdown" className="font-serif text-xl">
-                Year by year
+                Year by Year
               </h2>
               <div className="grid gap-3 sm:grid-cols-2">
                 {years.map((y) => (
@@ -162,8 +162,8 @@ export default async function StatsPage() {
                       {number(y.books)} {y.books === 1 ? "book" : "books"}, {number(y.pages)} pages
                     </p>
                     {[
-                      ["By format", y.formats],
-                      ["By rating", y.ratings],
+                      ["By Format", y.formats],
+                      ["By Rating", y.ratings],
                     ].map(([title, items]) => (
                       <div key={title as string} className="mt-3">
                         <h4 className="label">{title as string}</h4>

@@ -11,7 +11,7 @@ import { books } from "@/db/schema";
 import { requireUser } from "@/lib/auth";
 import { TEMPLATE_COLUMNS } from "@/lib/import";
 
-export const metadata: Metadata = { title: "Your account" };
+export const metadata: Metadata = { title: "Your Account" };
 
 function Section({
   id,
@@ -54,17 +54,17 @@ export default async function AccountPage() {
 
       <main id="main" className="mx-auto max-w-2xl space-y-4 px-4 py-8 sm:px-6">
         <div>
-          <h1 className="font-serif text-3xl">Your account</h1>
+          <h1 className="font-serif text-3xl">Your Account</h1>
           <p className="text-muted mt-1 text-sm">
             Signed in as {user.sessionEmail}. You stay signed in on this device for 30 days.
           </p>
         </div>
 
-        <Section id="details" title="Your details">
+        <Section id="details" title="Your Details">
           <DetailsForm firstName={user.firstName} lastName={user.lastName} email={user.email} />
         </Section>
 
-        <Section id="export" title="Export your library">
+        <Section id="export" title="Export Your Library">
           <p className="text-muted text-sm">
             Download every book with its shelf, dates, rating, format, and comments ({bookCount}). The CSV uses the same
             columns as the import template, so you can import it again later.
@@ -79,25 +79,25 @@ export default async function AccountPage() {
           </div>
         </Section>
 
-        <Section id="import" title="Import books">
+        <Section id="import" title="Import Books">
           <ImportPanel
             required={TEMPLATE_COLUMNS.filter((c) => "required" in c).map((c) => c.heading)}
             optional={TEMPLATE_COLUMNS.filter((c) => !("required" in c)).map((c) => c.heading)}
           />
         </Section>
 
-        <Section id="sign-out" title="Sign out">
+        <Section id="sign-out" title="Sign Out">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <p className="text-muted text-sm">Ends your session on this device.</p>
             <form action={signOut}>
               <button type="submit" className="btn">
-                <LogOut aria-hidden size={16} /> Sign out
+                <LogOut aria-hidden size={16} /> Sign Out
               </button>
             </form>
           </div>
         </Section>
 
-        <Section id="delete" title="Delete account" danger>
+        <Section id="delete" title="Delete Account" danger>
           <p className="text-muted text-sm">
             This permanently deletes your account, all {bookCount}, and every comment. It can&apos;t be undone, so download
             an export first.

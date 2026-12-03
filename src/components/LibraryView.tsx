@@ -2,7 +2,7 @@
 
 import { BarChart3, CheckSquare, Plus, Search, Tags, UserRound } from "lucide-react";
 import Link from "next/link";
-import { useEffect, useLayoutEffect, useMemo, useOptimistic, useRef, useState, useSyncExternalStore, useTransition } from "react";
+import { useEffect, useMemo, useOptimistic, useRef, useState, useSyncExternalStore, useTransition } from "react";
 import { deleteBook, moveBook } from "@/actions/books";
 import {
   EMPTY_FORM,
@@ -106,7 +106,7 @@ export default function LibraryView({ books, categories }: LibraryViewProps) {
     (state, { id, shelf }: { id: number; shelf: Shelf }) => state.map((b) => (b.id === id ? { ...b, shelf } : b)),
   );
 
-  const [tab, setTab] = useState<Tab>("all");
+  const [tab, setTab] = useState<Tab>("reading");
   const [query, setQuery] = useState("");
   const [sort, setSort] = useState<SortKey>("recent");
   const [formatFilter, setFormatFilter] = useState("");
@@ -127,8 +127,8 @@ export default function LibraryView({ books, categories }: LibraryViewProps) {
   const [panelWidth, setPanelWidth] = useState(PANEL_DEFAULT);
   const headingRef = useRef<HTMLHeadingElement>(null);
   const gridRef = useRef<HTMLUListElement>(null);
-  /** Rounded-corner classes for books that sit in a corner of the grid. */
-  const [cornerClasses, setCornerClasses] = useState<Record<number, string>>({});
+  /** How many columns the cover grid has at the current width. */
+  const [columns, setColumns] = useState(1);
   const selectButtonRef = useRef<HTMLButtonElement>(null);
 
   // The saved panel width is only known in the browser, after the first render.
@@ -189,42 +189,36 @@ export default function LibraryView({ books, categories }: LibraryViewProps) {
   // Bulk edits only touch chosen books that are still shown.
   const checkedBooks = filtered.filter((b) => checkedIds.has(b.id));
   const filtersActive = !!(query || formatFilter || ratingFilter || activeCategory);
-  const heading = tab === "all" ? "All books" : SHELF_FULL_LABELS[tab];
+  const heading = tab === "all" ? "All Books" : SHELF_FULL_LABELS[tab];
   const categoryNames = categories.map((c) => c.name);
   const width = Math.min(panelWidth, maxPanel);
 
   // The grid has rounded corners, so the book in each corner gets a matching
   // rounded corner too. Then its selection outline follows the curve instead
-  // of being cut off square. Which books are in the corners depends on how
-  // many columns fit, so it's measured after layout and whenever the grid resizes.
-  useLayoutEffect(() => {
+  // of being cut off square. Only the number of columns is measured (when the
+  // grid resizes); which books are in the corners is worked out while rendering.
+  const hasBooks = filtered.length > 0;
+  useEffect(() => {
     const grid = gridRef.current;
     if (!grid) return;
-    function measure() {
-      const box = grid!.getBoundingClientRect();
-      const near = (a: number, b: number) => Math.abs(a - b) < 2;
-      const next: Record<number, string> = {};
-      for (const item of grid!.children) {
-        const rect = item.getBoundingClientRect();
-        const top = near(rect.top, box.top);
-        const bottom = near(rect.bottom, box.bottom);
-        const left = near(rect.left, box.left);
-        const right = near(rect.right, box.right);
-        const classes = [
-          top && left && "rounded-tl-xl",
-          top && right && "rounded-tr-xl",
-          bottom && left && "rounded-bl-xl",
-          bottom && right && "rounded-br-xl",
-        ].filter(Boolean);
-        if (classes.length) next[Number((item as HTMLElement).dataset.bookId)] = classes.join(" ");
-      }
-      setCornerClasses((current) => (JSON.stringify(current) === JSON.stringify(next) ? current : next));
-    }
+    const measure = () => setColumns(getComputedStyle(grid).gridTemplateColumns.split(" ").filter(Boolean).length || 1);
     measure();
     const observer = new ResizeObserver(measure);
     observer.observe(grid);
     return () => observer.disconnect();
-  }, [filtered, tab]);
+  }, [hasBooks]);
+
+  function cornerClass(index: number) {
+    const count = filtered.length;
+    const lastRowStart = Math.floor((count - 1) / columns) * columns;
+    return cn(
+      index === 0 && "rounded-tl-xl",
+      // Top right and bottom right only when that corner of the grid has a book in it.
+      count >= columns && index === columns - 1 && "rounded-tr-xl",
+      index === lastRowStart && "rounded-bl-xl",
+      count % columns === 0 && index === count - 1 && "rounded-br-xl",
+    );
+  }
 
   function clearFilters() {
     setQuery("");
@@ -340,12 +334,12 @@ export default function LibraryView({ books, categories }: LibraryViewProps) {
             </span>
           </Link>
           <button type="button" className="btn btn-primary btn-compact" onClick={() => openForm({ mode: "add" })}>
-            <Plus aria-hidden size={18} /> <span className="max-[400px]:sr-only">Add book</span>
+            <Plus aria-hidden size={18} /> <span className="max-[400px]:sr-only">Add Book</span>
           </button>
         </AppHeader>
 
         <nav aria-label="Shelves" className="relative -mx-1 mt-3 flex gap-1 overflow-x-auto pb-3">
-          {(["all", ...SHELF_ORDER] as Tab[]).map((value) => (
+          {([...SHELF_ORDER, "all"] as Tab[]).map((value) => (
             <button
               key={value}
               type="button"
@@ -356,7 +350,7 @@ export default function LibraryView({ books, categories }: LibraryViewProps) {
                 tab === value && "bg-accent text-on-accent hover:bg-accent font-medium",
               )}
             >
-              {value === "all" ? "All books" : SHELF_LABELS[value]}
+              {value === "all" ? "All Books" : SHELF_LABELS[value]}
               {value === "dnf" && <span className="sr-only"> (did not finish)</span>}
               <span className="tabular-nums">{counts[value]}</span>
               <span className="sr-only">{counts[value] === 1 ? " book" : " books"}</span>
@@ -449,12 +443,12 @@ export default function LibraryView({ books, categories }: LibraryViewProps) {
             </div>
             {filtersActive && (
               <button type="button" className="btn" onClick={clearFilters}>
-                Clear filters
+                Clear Filters
               </button>
             )}
             <div className="flex gap-2 sm:ml-auto">
               <button type="button" className="btn" onClick={() => setManaging(true)}>
-                <Tags aria-hidden size={16} /> Manage categories
+                <Tags aria-hidden size={16} /> Manage Categories
               </button>
               <button
                 ref={selectButtonRef}
@@ -476,20 +470,20 @@ export default function LibraryView({ books, categories }: LibraryViewProps) {
             <div className="bg-surface border-line rounded-2xl border p-8 text-center">
               {filtersActive ? (
                 <>
-                  <p className="font-serif text-xl">No books match</p>
+                  <p className="font-serif text-xl">No Books Match</p>
                   <p className="text-muted mt-1 text-sm">Try a different search or clear the filters.</p>
                   <button type="button" className="btn mt-4" onClick={clearFilters}>
-                    Clear filters
+                    Clear Filters
                   </button>
                 </>
               ) : (
                 <>
                   <p className="font-serif text-xl">
-                    {tab === "all" ? "Start your library" : `Nothing on ${SHELF_FULL_LABELS[tab]} yet`}
+                    {tab === "all" ? "Start Your Library" : `Nothing on ${SHELF_FULL_LABELS[tab]} Yet`}
                   </p>
                   <p className="text-muted mt-1 text-sm">Add a book, or import a list from your Account page.</p>
                   <button type="button" className="btn btn-primary mt-4" onClick={() => openForm({ mode: "add" })}>
-                    <Plus aria-hidden size={18} /> Add book
+                    <Plus aria-hidden size={18} /> Add Book
                   </button>
                 </>
               )}
@@ -498,7 +492,7 @@ export default function LibraryView({ books, categories }: LibraryViewProps) {
             <ul
               ref={gridRef}
               className="grid grid-cols-2 gap-0.5 overflow-hidden rounded-xl min-[480px]:grid-cols-3 sm:grid-cols-[repeat(auto-fill,minmax(9.5rem,1fr))]">
-              {filtered.map((book) => {
+              {filtered.map((book, index) => {
                 const isSelected = isDesktop && selected?.id === book.id;
                 const isChecked = checkedIds.has(book.id);
                 const content = (
@@ -521,7 +515,7 @@ export default function LibraryView({ books, categories }: LibraryViewProps) {
                       <label
                         className={cn(
                           "bg-cell hover:bg-panel relative flex w-full cursor-pointer flex-col items-center px-3 pt-5 pb-4 text-center",
-                          cornerClasses[book.id],
+                          cornerClass(index),
                           "has-[:focus-visible]:outline-accent has-[:focus-visible]:outline-3 has-[:focus-visible]:-outline-offset-3",
                           isChecked && "bg-panel outline-accent outline-3 -outline-offset-3",
                         )}
@@ -546,7 +540,7 @@ export default function LibraryView({ books, categories }: LibraryViewProps) {
                         }}
                         className={cn(
                           "bg-cell hover:bg-panel flex w-full flex-col items-center px-3 pt-5 pb-4 text-center",
-                          cornerClasses[book.id],
+                          cornerClass(index),
                           isSelected && "outline-accent outline-3 -outline-offset-3",
                         )}
                       >
@@ -608,26 +602,26 @@ export default function LibraryView({ books, categories }: LibraryViewProps) {
       </p>
 
       {!isDesktop && selected && (
-        <Sheet open={mobileOpen} onOpenChange={setMobileOpen} side="bottom" title="Book details" description={selected.title}>
+        <Sheet open={mobileOpen} onOpenChange={setMobileOpen} side="bottom" title="Book Details" description={selected.title}>
           {details}
         </Sheet>
       )}
 
-      <Sheet open={managing} onOpenChange={setManaging} title="Manage categories">
+      <Sheet open={managing} onOpenChange={setManaging} title="Manage Categories">
         <CategoryManager categories={categories} onShowBooks={showCategory} />
       </Sheet>
 
       <Sheet
         open={form !== null}
         onOpenChange={(open) => !open && !saving && setForm(null)}
-        title={form?.mode === "edit" ? "Edit book" : "Add a book"}
+        title={form?.mode === "edit" ? "Edit Book" : "Add a Book"}
         footer={
           <>
             <button type="button" className="btn" onClick={() => setForm(null)} disabled={saving}>
               Cancel
             </button>
             <button type="submit" form={FORM_ID} className="btn btn-primary flex-1" disabled={saving}>
-              {saving ? "Saving…" : form?.mode === "edit" ? "Save changes" : "Save book"}
+              {saving ? "Saving…" : form?.mode === "edit" ? "Save Changes" : "Save Book"}
             </button>
           </>
         }
@@ -648,8 +642,8 @@ export default function LibraryView({ books, categories }: LibraryViewProps) {
       <ConfirmDialog
         open={deleteTarget !== null}
         onOpenChange={(open) => !open && !deleting && setDeleteTarget(null)}
-        title="Delete this book?"
-        confirmLabel="Delete book"
+        title="Delete This Book?"
+        confirmLabel="Delete Book"
         onConfirm={confirmDelete}
         busy={deleting}
       >

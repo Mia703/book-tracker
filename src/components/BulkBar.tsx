@@ -101,10 +101,10 @@ export default function BulkBar({ selected, shownCount, categories, onSelectAll,
     <section aria-labelledby={`${uid}-title`} className="bg-panel border-line border-t px-4 py-3 sm:px-6">
       <div className="flex flex-wrap items-center gap-2">
         <h2 id={`${uid}-title`} className="mr-1 font-serif text-lg leading-tight">
-          {count} selected
+          {count} Selected
         </h2>
         <button type="button" className="btn" onClick={onSelectAll} disabled={busy}>
-          Select all {shownCount}
+          Select All {shownCount}
         </button>
         {count > 0 && (
           <button type="button" className="btn" onClick={onClear} disabled={busy}>
@@ -217,8 +217,8 @@ export default function BulkBar({ selected, shownCount, categories, onSelectAll,
       <ConfirmDialog
         open={confirming}
         onOpenChange={(open) => !open && !busy && setConfirming(false)}
-        title={`Delete ${count} ${count === 1 ? "book" : "books"}?`}
-        confirmLabel={`Delete ${count === 1 ? "book" : "books"}`}
+        title={`Delete ${count} ${count === 1 ? "Book" : "Books"}?`}
+        confirmLabel={`Delete ${count === 1 ? "Book" : "Books"}`}
         busy={busy}
         onConfirm={() =>
           run(async () => {

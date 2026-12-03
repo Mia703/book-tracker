@@ -57,7 +57,7 @@ export function DetailsForm({ firstName, lastName, email }: { firstName: string;
       </div>
       <div className="flex flex-wrap items-center gap-3">
         <button type="submit" className="btn btn-primary" disabled={pending}>
-          {pending ? "Saving…" : "Save changes"}
+          {pending ? "Saving…" : "Save Changes"}
         </button>
         <p role="status" className={state.status === "error" ? "text-danger text-sm" : "text-success text-sm"}>
           {state.message}
@@ -94,7 +94,7 @@ export function DeleteAccountForm({ email }: { email: string }) {
         )}
       </div>
       <button type="submit" className="btn btn-danger" disabled={pending}>
-        <Trash2 aria-hidden size={16} /> {pending ? "Deleting…" : "Delete my account"}
+        <Trash2 aria-hidden size={16} /> {pending ? "Deleting…" : "Delete My Account"}
       </button>
     </form>
   );

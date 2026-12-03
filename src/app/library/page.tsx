@@ -3,7 +3,7 @@ import LibraryView from "@/components/LibraryView";
 import { requireUser } from "@/lib/auth";
 import { getCategories, getLibrary } from "@/lib/library";
 
-export const metadata: Metadata = { title: "Your library" };
+export const metadata: Metadata = { title: "Your Library" };
 
 export default async function LibraryPage() {
   const user = await requireUser();

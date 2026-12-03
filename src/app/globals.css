@@ -108,6 +108,26 @@
   textarea.field {
     @apply py-2;
   }
+  /* Our own dropdown arrow, with room between it and the border. */
+  select.field {
+    appearance: none;
+    padding-right: 2.5rem;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232a1520' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.75rem center;
+    background-size: 1rem;
+  }
+  [data-theme="dark"] select.field {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23f7e8ee' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  }
+  /* High contrast mode hides background images, so keep the browser's own arrow there. */
+  @media (forced-colors: active) {
+    select.field {
+      appearance: auto;
+      background-image: none;
+      padding-right: 0.75rem;
+    }
+  }
   .field[aria-invalid="true"] {
     @apply border-danger border-2;
   }

@@ -132,7 +132,7 @@ export default function CategoryManager({ categories, onShowBooks }: CategoryMan
 
       <div>
         <div className="mb-2 flex items-end justify-between gap-3">
-          <h3 className="font-serif text-lg">Your categories</h3>
+          <h3 className="font-serif text-lg">Your Categories</h3>
           <span className="text-muted text-xs">{categories.length} in total</span>
         </div>
         {categories.length > 8 && (
@@ -251,8 +251,8 @@ export default function CategoryManager({ categories, onShowBooks }: CategoryMan
       <ConfirmDialog
         open={deleteTarget !== null}
         onOpenChange={(open) => !open && !busy && setDeleteTarget(null)}
-        title="Delete this category?"
-        confirmLabel="Delete category"
+        title="Delete This Category?"
+        confirmLabel="Delete Category"
         busy={busy}
         onConfirm={() => {
           const target = deleteTarget;

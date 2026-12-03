@@ -38,7 +38,7 @@ export default function SignInForm() {
           </div>
         ))}
         <button type="submit" className="btn btn-primary w-full" disabled={pending}>
-          {pending ? "Setting up…" : "Create my library"}
+          {pending ? "Setting Up…" : "Create My Library"}
         </button>
       </form>
     );
@@ -70,7 +70,7 @@ export default function SignInForm() {
         )}
       </div>
       <button type="submit" className="btn btn-primary w-full" disabled={pending}>
-        {pending ? "Signing in…" : "Sign in"}
+        {pending ? "Signing In…" : "Sign In"}
       </button>
     </form>
   );

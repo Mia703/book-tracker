@@ -71,7 +71,7 @@ export default function ImportPanel({ required, optional }: { required: string[]
       </p>
 
       <div>
-        <h3 className="label">Required columns</h3>
+        <h3 className="label">Required Columns</h3>
         <ul className="ml-5 list-disc space-y-1">
           {required.map((heading) => (
             <li key={heading}>
@@ -84,7 +84,7 @@ export default function ImportPanel({ required, optional }: { required: string[]
       </div>
 
       <div>
-        <h3 className="label">Optional columns</h3>
+        <h3 className="label">Optional Columns</h3>
         <ul className="flex flex-wrap gap-1.5">
           {optional.map((heading) => (
             <li key={heading}>
@@ -100,7 +100,7 @@ export default function ImportPanel({ required, optional }: { required: string[]
       </div>
 
       <a className="btn btn-primary" href="/shelf-import-template.xlsx" download>
-        <FileSpreadsheet aria-hidden size={16} /> Download Excel template
+        <FileSpreadsheet aria-hidden size={16} /> Download Excel Template
       </a>
 
       <div
@@ -122,7 +122,7 @@ export default function ImportPanel({ required, optional }: { required: string[]
         <FileUp aria-hidden size={24} className="text-accent mx-auto" />
         <p className="mt-1">Drop an Excel (.xlsx) or CSV file here, or</p>
         <button type="button" className="btn mt-2" onClick={() => inputRef.current?.click()}>
-          Choose file
+          Choose File
         </button>
         <input
           ref={inputRef}
@@ -158,7 +158,7 @@ export default function ImportPanel({ required, optional }: { required: string[]
 
           {problems.length > 0 && (
             <details open={problems.length <= 10}>
-              <summary className="font-medium">Rows with problems</summary>
+              <summary className="font-medium">Rows with Problems</summary>
               <ul className="mt-2 space-y-2">
                 {problems.map((row) => (
                   <li key={row.line}>
@@ -179,7 +179,7 @@ export default function ImportPanel({ required, optional }: { required: string[]
 
           {ready.length > 0 && (
             <details>
-              <summary className="font-medium">Books to import</summary>
+              <summary className="font-medium">Books to Import</summary>
               <ul className="text-muted mt-2 ml-5 list-disc">
                 {ready.slice(0, 200).map((row) => (
                   <li key={row.line}>
@@ -194,7 +194,7 @@ export default function ImportPanel({ required, optional }: { required: string[]
 
           <div className="flex flex-wrap gap-2">
             <button type="button" className="btn btn-primary" disabled={ready.length === 0} onClick={confirmImport}>
-              Import {ready.length} {ready.length === 1 ? "book" : "books"}
+              Import {ready.length} {ready.length === 1 ? "Book" : "Books"}
             </button>
             <button type="button" className="btn" onClick={reset}>
               Cancel
