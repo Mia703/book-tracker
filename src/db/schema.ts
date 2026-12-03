@@ -50,9 +50,6 @@ export const books = pgTable("books", {
   subtitle: varchar("subtitle", { length: 255 }),
   authors: text("authors").array(),
   description: text("description"),
-  // No longer used: categories now live in the categories tables below. Kept
-  // until the rebuild is deployed so the live app keeps working; drop it then.
-  legacyCategories: text("categories").array(),
   isbn: varchar("isbn", { length: 255 }),
   bookImage: text("book_image"),
   pageCount: integer("page_count"),
