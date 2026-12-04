@@ -19,7 +19,7 @@ export type Format = (typeof FORMATS)[number];
 export type Rating = (typeof RATINGS)[number];
 
 /** Order shelves appear in tabs, pills and dropdowns. */
-export const SHELF_ORDER: Shelf[] = ["reading", "wishlist", "finished", "dnf"];
+export const SHELF_ORDER: Shelf[] = ["wishlist", "reading", "finished", "dnf"];
 
 export const SHELF_LABELS: Record<Shelf, string> = {
   reading: "Reading",
